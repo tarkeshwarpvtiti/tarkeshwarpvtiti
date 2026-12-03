@@ -5,7 +5,7 @@
 Official website of Tarkeshwar Private ITI, a Government-affiliated, NCVT-certified Industrial Training Institute located in Garhani, Dhamania, Ara, Bhojpur, Bihar.
 
 ## 🌐 Live Website
-[https://tarkeshwarpvtiti.github.io/tarkeshwarpvtiti/](https://tarkeshwarpvtiti.github.io/tarkeshwarpvtiti/)
+[https://tarkeshwarpvtiti.github.io/](https://tarkeshwarpvtiti.github.io/)
 
 ## 📋 Institute Details
 - **ITI Code:** PU10000917

@@ -45,9 +45,8 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
 // ===========================
 // SCROLL REVEAL (subtle fade-up)
 // ===========================
-const revealEls = document.querySelectorAll(
-  '.section-header, .about-text, .about-stats, .trade-card, .why-card, .contact-card, .map-wrapper, .map-note'
-);
+// Every element that has class "reveal" in the HTML gets animated in (nothing can stay hidden by mistake)
+const revealEls = document.querySelectorAll('.reveal');
 revealEls.forEach((el) => {
   el.classList.add('reveal');
   // small stagger only among siblings that share a parent grid
@@ -148,3 +147,13 @@ window.addEventListener('scroll', () => {
     window.open(url, '_blank', 'noopener');
   });
 })();
+
+// Safety net: never leave content hidden
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.querySelectorAll('.reveal:not(.visible)').forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight * 1.5) el.classList.add('visible');
+    });
+  }, 4000);
+});
