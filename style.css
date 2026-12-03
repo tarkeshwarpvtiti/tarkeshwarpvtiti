@@ -59,7 +59,7 @@ img { max-width: 100%; display: block; }
 .nav-logo-img { width: 42px; height: 42px; object-fit: contain; }
 .nav-logo-text { display: flex; flex-direction: column; line-height: 1.15; }
 .logo-main { font-family: var(--head); font-weight: 600; font-size: 1.12rem; color: var(--navy); }
-.logo-sub  { font-size: .66rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-left: 8px; }
+.logo-sub  { font-size: .66rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-left: 3px; }
 
 .nav-links { display: flex; align-items: center; gap: 2px; }
 .nav-links a {
