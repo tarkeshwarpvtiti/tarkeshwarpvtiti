@@ -1,0 +1,54 @@
+name: Unzip website files
+
+# Repo ke root mein koi bhi .zip file upload karte hi ye chalega.
+# Ye zip ko extract karke files root mein daalega, phir zip delete kar dega.
+on:
+  push:
+    paths:
+      - '*.zip'
+  workflow_dispatch:   # Actions tab se "Run workflow" dabakar haath se bhi chala sakte hain
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Extract zip into repo root
+        run: |
+          shopt -s nullglob
+          zips=(*.zip)
+          if [ ${#zips[@]} -eq 0 ]; then
+            echo "Koi .zip file nahi mili, kuch karne ki zaroorat nahi."
+            exit 0
+          fi
+          for z in "${zips[@]}"; do
+            echo "Extracting: $z"
+            # -o: purani files overwrite, -x: workflow folder ko kabhi mat chhuo
+            unzip -o "$z" -x ".github/*" "__MACOSX/*" -d .
+            rm -f "$z"
+          done
+
+      - name: Commit and push changes
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Koi change nahi, commit skip."
+          else
+            git commit -m "Update website files from zip"
+            git push
+          fi
+
+      - name: Trigger GitHub Pages rebuild
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"
+        
