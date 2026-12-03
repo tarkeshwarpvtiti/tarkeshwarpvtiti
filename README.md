@@ -11,8 +11,6 @@ Official website of Tarkeshwar Private ITI, a Government-affiliated, NCVT-certif
 - **ITI Code:** PU10000917
 - **Established:** 12 June 2015
 - **Address:** Garhani, Dhamania, Ara, Bhojpur, Bihar — 802203
-- **WhatsApp:** +91 75639 92637
-- **Email:** tarkeshwarpvtiti@gmail.com
 
 ## 📚 Trades Offered
 - Electrician (2 Years) — NCVT
@@ -26,13 +24,3 @@ Official website of Tarkeshwar Private ITI, a Government-affiliated, NCVT-certif
 
 ## 🚀 Hosting
 Hosted free on **GitHub Pages**.
-
-## 📁 Files
-| File | Purpose |
-|------|---------|
-| `index.html` | Main website page |
-| `style.css` | All styles & animations |
-| `script.js` | Interactivity & scroll effects |
-| `sitemap.xml` | For Google Search Console SEO |
-| `robots.txt` | Search engine crawl rules |
-| `404.html` | Custom error page |
